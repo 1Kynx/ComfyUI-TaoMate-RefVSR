@@ -748,7 +748,7 @@
       "widgets_values": [
         "spark-attn",
         20.0,
-        0.2,
+        0.0,
         1.0,
         "",
         12288,
@@ -759,7 +759,7 @@
       "widgets_values_named": {
         "selection": "spark-attn",
         "selection.keep_percent": 20.0,
-        "start_percent": 0.2,
+        "start_percent": 0.0,
         "end_percent": 1.0,
         "dense_blocks": "",
         "min_tokens": 12288,

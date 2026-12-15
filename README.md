@@ -1,6 +1,6 @@
 # ComfyUI-TaoMate-RefVSR
 
-Upscale video in ComfyUI with [TaoMate-RefVSR](https://github.com/TaoLiveAIGC/TaoMate-RefVSR). Start with a video alone or use up to nine reference images and an optional high-resolution first frame to guide the restoration.
+Upscale video in ComfyUI with [TaoMate-RefVSR](https://github.com/TaoLiveAIGC/TaoMate-RefVSR). Keep your favorite 480p take and use reference photos to guide a two-step upscale to 2K.
 
 Powered by MiniMax H3. The plugin runs in your existing ComfyUI environment without Diffusers or changes to ComfyUI's source code.
 

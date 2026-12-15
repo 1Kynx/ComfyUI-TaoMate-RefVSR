@@ -1,0 +1,1899 @@
+{
+  "id": "49c8307b-2c52-59cb-a5b5-bd7900729f6b",
+  "revision": 1,
+  "last_node_id": 25,
+  "last_link_id": 29,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "LoadVideo",
+      "pos": [
+        52,
+        115
+      ],
+      "size": [
+        382,
+        389
+      ],
+      "order": 0,
+      "mode": 0,
+      "flags": {},
+      "inputs": [
+        {
+          "name": "file",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "file"
+          }
+        },
+        {
+          "name": "upload",
+          "type": "IMAGEUPLOAD",
+          "link": null,
+          "widget": {
+            "name": "upload"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "slot_index": 0,
+          "links": [
+            1
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadVideo",
+        "cnr_id": "comfy-core",
+        "ver": "0.49.0"
+      },
+      "title": "选择源视频  ·  24 fps",
+      "widgets_values": [
+        "",
+        "image"
+      ],
+      "widgets_values_named": {
+        "file": "",
+        "upload": "image"
+      },
+      "color": "#1e464b",
+      "bgcolor": "#1c3339"
+    },
+    {
+      "id": 23,
+      "type": "LoadImage",
+      "pos": [
+        464,
+        115
+      ],
+      "size": [
+        382,
+        389
+      ],
+      "order": 1,
+      "mode": 4,
+      "flags": {},
+      "inputs": [
+        {
+          "name": "image",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "image"
+          }
+        },
+        {
+          "name": "upload",
+          "type": "IMAGEUPLOAD",
+          "widget": {
+            "name": "upload"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            27
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "slot_index": 1,
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage",
+        "cnr_id": "comfy-core",
+        "ver": "0.49.0"
+      },
+      "title": "高清首帧  ·  与第 0 帧匹配",
+      "widgets_values": [
+        "",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "",
+        "upload": "image"
+      },
+      "color": "#674a2f",
+      "bgcolor": "#453423"
+    },
+    {
+      "id": 21,
+      "type": "LoadImage",
+      "pos": [
+        52,
+        600
+      ],
+      "size": [
+        382,
+        389
+      ],
+      "order": 2,
+      "mode": 0,
+      "flags": {},
+      "inputs": [
+        {
+          "name": "image",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "image"
+          }
+        },
+        {
+          "name": "upload",
+          "type": "IMAGEUPLOAD",
+          "widget": {
+            "name": "upload"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            25
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "slot_index": 1,
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage",
+        "cnr_id": "comfy-core",
+        "ver": "0.49.0"
+      },
+      "title": "参考图 1  ·  选择图片",
+      "widgets_values": [
+        "",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "",
+        "upload": "image"
+      },
+      "color": "#344366",
+      "bgcolor": "#222f47"
+    },
+    {
+      "id": 22,
+      "type": "LoadImage",
+      "pos": [
+        464,
+        600
+      ],
+      "size": [
+        382,
+        389
+      ],
+      "order": 3,
+      "mode": 4,
+      "flags": {},
+      "inputs": [
+        {
+          "name": "image",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "image"
+          }
+        },
+        {
+          "name": "upload",
+          "type": "IMAGEUPLOAD",
+          "widget": {
+            "name": "upload"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            26
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "slot_index": 1,
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage",
+        "cnr_id": "comfy-core",
+        "ver": "0.49.0"
+      },
+      "title": "参考图 2  ·  可选",
+      "widgets_values": [
+        "",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "",
+        "upload": "image"
+      },
+      "color": "#344366",
+      "bgcolor": "#222f47"
+    },
+    {
+      "id": 2,
+      "type": "VAELoader",
+      "pos": [
+        950,
+        115
+      ],
+      "size": [
+        399,
+        84
+      ],
+      "order": 4,
+      "mode": 0,
+      "flags": {},
+      "inputs": [
+        {
+          "name": "vae_name",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "vae_name"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "slot_index": 0,
+          "links": [
+            2,
+            9,
+            21
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAELoader",
+        "cnr_id": "comfy-core",
+        "ver": "0.49.0"
+      },
+      "title": "H3 视频 VAE",
+      "widgets_values": [
+        "minimax_h3_video_vae_int8_convrot.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+      },
+      "color": "#303f58",
+      "bgcolor": "#202f44"
+    },
+    {
+      "id": 3,
+      "type": "VAELoader",
+      "pos": [
+        950,
+        295
+      ],
+      "size": [
+        399,
+        84
+      ],
+      "order": 5,
+      "mode": 0,
+      "flags": {},
+      "inputs": [
+        {
+          "name": "vae_name",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "vae_name"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "slot_index": 0,
+          "links": [
+            3
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAELoader",
+        "cnr_id": "comfy-core",
+        "ver": "0.49.0"
+      },
+      "title": "H3 音频 VAE",
+      "widgets_values": [
+        "minimax_h3_audio_vae_fp32.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+      },
+      "color": "#303f58",
+      "bgcolor": "#202f44"
+    },
+    {
+      "id": 5,
+      "type": "TaoMateUpsamplerLoader",
+      "pos": [
+        950,
+        475
+      ],
+      "size": [
+        399,
+        85
+      ],
+      "order": 6,
+      "mode": 0,
+      "flags": {},
+      "inputs": [
+        {
+          "name": "model_name",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "model_name"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT_UPSCALE_MODEL",
+          "type": "LATENT_UPSCALE_MODEL",
+          "slot_index": 0,
+          "links": [
+            4
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "TaoMateUpsamplerLoader"
+      },
+      "title": "TaoMate 潜空间放大模型",
+      "widgets_values": [
+        "TaoMate-RefVSR-upsampler.safetensors"
+      ],
+      "widgets_values_named": {
+        "model_name": "TaoMate-RefVSR-upsampler.safetensors"
+      },
+      "color": "#303f58",
+      "bgcolor": "#202f44"
+    },
+    {
+      "id": 7,
+      "type": "CLIPLoader",
+      "pos": [
+        950,
+        668
+      ],
+      "size": [
+        399,
+        156
+      ],
+      "order": 7,
+      "mode": 0,
+      "flags": {},
+      "inputs": [
+        {
+          "name": "clip_name",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "clip_name"
+          }
+        },
+        {
+          "name": "type",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "type"
+          }
+        },
+        {
+          "name": "device",
+          "type": "COMBO",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "device"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "slot_index": 0,
+          "links": [
+            8
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPLoader",
+        "cnr_id": "comfy-core",
+        "ver": "0.49.0"
+      },
+      "title": "Qwen3-VL  ·  MiniMax H3",
+      "widgets_values": [
+        "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+        "minimax",
+        "default"
+      ],
+      "widgets_values_named": {
+        "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+        "type": "minimax",
+        "device": "default"
+      },
+      "color": "#303f58",
+      "bgcolor": "#202f44"
+    },
+    {
+      "id": 9,
+      "type": "UNETLoader",
+      "pos": [
+        1930,
+        115
+      ],
+      "size": [
+        445,
+        110
+      ],
+      "order": 8,
+      "mode": 0,
+      "flags": {},
+      "inputs": [
+        {
+          "name": "unet_name",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "unet_name"
+          }
+        },
+        {
+          "name": "weight_dtype",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "weight_dtype"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "slot_index": 0,
+          "links": [
+            10
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UNETLoader",
+        "cnr_id": "comfy-core",
+        "ver": "0.49.0"
+      },
+      "title": "MiniMax H3  ·  Ref2VA",
+      "widgets_values": [
+        "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+        "default"
+      ],
+      "widgets_values_named": {
+        "unet_name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+        "weight_dtype": "default"
+      },
+      "color": "#483858",
+      "bgcolor": "#31273d"
+    },
+    {
+      "id": 10,
+      "type": "LoraLoaderModelOnly",
+      "pos": [
+        1930,
+        313
+      ],
+      "size": [
+        445,
+        115
+      ],
+      "order": 9,
+      "mode": 0,
+      "flags": {},
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 10
+        },
+        {
+          "name": "lora_name",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "lora_name"
+          }
+        },
+        {
+          "name": "strength_model",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "strength_model"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "slot_index": 0,
+          "links": [
+            11
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoraLoaderModelOnly",
+        "cnr_id": "comfy-core",
+        "ver": "0.49.0"
+      },
+      "title": "LoRA 加载器（仅模型）",
+      "widgets_values": [
+        "minimax h3\\TaoMate-RefVSR-1550-raw-ComfyUI.safetensors",
+        1.0
+      ],
+      "widgets_values_named": {
+        "lora_name": "minimax h3\\TaoMate-RefVSR-1550-raw-ComfyUI.safetensors",
+        "strength_model": 1.0
+      },
+      "color": "#483858",
+      "bgcolor": "#31273d"
+    },
+    {
+      "id": 24,
+      "flags": {},
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 11
+        },
+        {
+          "name": "attention",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "attention"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "slot_index": 0,
+          "links": [
+            28
+          ]
+        }
+      ],
+      "widgets_values": [
+        "comfy kitchen attention"
+      ],
+      "widgets_values_named": {
+        "attention": "comfy kitchen attention"
+      },
+      "type": "ModelAttentionBackend",
+      "title": "模型注意力后端",
+      "properties": {
+        "Node name for S&R": "ModelAttentionBackend",
+        "cnr_id": "comfy-core",
+        "ver": "0.49.0"
+      },
+      "pos": [
+        1930,
+        514
+      ],
+      "size": [
+        445,
+        85
+      ],
+      "color": "#483858",
+      "bgcolor": "#31273d",
+      "order": 10
+    },
+    {
+      "id": 25,
+      "flags": {},
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 28
+        },
+        {
+          "name": "selection.keep_percent",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "selection.keep_percent"
+          }
+        },
+        {
+          "name": "selection",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "link": null,
+          "widget": {
+            "name": "selection"
+          }
+        },
+        {
+          "name": "start_percent",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "start_percent"
+          }
+        },
+        {
+          "name": "end_percent",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "end_percent"
+          }
+        },
+        {
+          "name": "dense_blocks",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "dense_blocks"
+          }
+        },
+        {
+          "name": "min_tokens",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "min_tokens"
+          }
+        },
+        {
+          "name": "extra_tokens",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "extra_tokens"
+          }
+        },
+        {
+          "name": "sink_conditioning",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "sink_conditioning"
+          }
+        },
+        {
+          "name": "verbose",
+          "type": "BOOLEAN",
+          "link": null,
+          "widget": {
+            "name": "verbose"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "slot_index": 0,
+          "links": [
+            29
+          ]
+        }
+      ],
+      "widgets_values": [
+        "spark-attn",
+        20.0,
+        0.2,
+        1.0,
+        "",
+        12288,
+        256,
+        "exact_kv_and_rows",
+        false
+      ],
+      "widgets_values_named": {
+        "selection": "spark-attn",
+        "selection.keep_percent": 20.0,
+        "start_percent": 0.2,
+        "end_percent": 1.0,
+        "dense_blocks": "",
+        "min_tokens": 12288,
+        "extra_tokens": 256,
+        "sink_conditioning": "exact_kv_and_rows",
+        "verbose": false
+      },
+      "type": "BlockSparseAttention",
+      "title": "模型稀疏注意力",
+      "properties": {
+        "Node name for S&R": "BlockSparseAttention",
+        "cnr_id": "comfy-core",
+        "ver": "0.49.0"
+      },
+      "pos": [
+        1930,
+        688
+      ],
+      "size": [
+        445,
+        298
+      ],
+      "color": "#483858",
+      "bgcolor": "#31273d",
+      "order": 11
+    },
+    {
+      "id": 4,
+      "type": "TaoMateVSRPrepare",
+      "pos": [
+        1400,
+        115
+      ],
+      "size": [
+        420,
+        236
+      ],
+      "order": 12,
+      "mode": 0,
+      "flags": {},
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 1
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 2
+        },
+        {
+          "name": "audio_vae",
+          "type": "VAE",
+          "link": 3
+        },
+        {
+          "name": "scale",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "scale"
+          }
+        },
+        {
+          "name": "output_width",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "output_width"
+          }
+        },
+        {
+          "name": "output_height",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "output_height"
+          }
+        },
+        {
+          "name": "hd_first_frame",
+          "type": "IMAGE",
+          "link": 27,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            5
+          ]
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "slot_index": 1,
+          "links": [
+            6
+          ]
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "slot_index": 2,
+          "links": [
+            7
+          ]
+        },
+        {
+          "name": "info",
+          "type": "TAOMATE_VIDEO_INFO",
+          "slot_index": 3,
+          "links": [
+            23
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "TaoMateVSRPrepare"
+      },
+      "title": "视频编码  ·  2× 自动尺寸",
+      "widgets_values": [
+        2,
+        0,
+        0
+      ],
+      "widgets_values_named": {
+        "scale": 2,
+        "output_width": 0,
+        "output_height": 0
+      },
+      "color": "#303f58",
+      "bgcolor": "#202f44"
+    },
+    {
+      "id": 6,
+      "type": "MiniMaxH3LatentUpscaleWithModel",
+      "pos": [
+        1400,
+        443
+      ],
+      "size": [
+        420,
+        145
+      ],
+      "order": 13,
+      "mode": 0,
+      "flags": {},
+      "inputs": [
+        {
+          "name": "model",
+          "type": "LATENT_UPSCALE_MODEL",
+          "link": 4
+        },
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 5
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "link": 6,
+          "widget": {
+            "name": "width"
+          }
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "link": 7,
+          "widget": {
+            "name": "height"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            12
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MiniMaxH3LatentUpscaleWithModel",
+        "cnr_id": "comfy-core",
+        "ver": "0.49.0"
+      },
+      "title": "H3 潜空间放大",
+      "widgets_values": [
+        2560,
+        1440
+      ],
+      "widgets_values_named": {
+        "width": 2560,
+        "height": 1440
+      },
+      "color": "#303f58",
+      "bgcolor": "#202f44"
+    },
+    {
+      "id": 8,
+      "type": "TaoMateVSRConditioning",
+      "pos": [
+        1400,
+        675
+      ],
+      "size": [
+        420,
+        327
+      ],
+      "order": 14,
+      "mode": 0,
+      "flags": {},
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 8
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 9
+        },
+        {
+          "name": "prompt",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "prompt"
+          }
+        },
+        {
+          "name": "reference_1",
+          "type": "IMAGE",
+          "link": 25,
+          "shape": 7
+        },
+        {
+          "name": "reference_2",
+          "type": "IMAGE",
+          "shape": 7,
+          "link": 26
+        },
+        {
+          "name": "short_edge",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "short_edge"
+          },
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "slot_index": 0,
+          "links": [
+            14
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "TaoMateVSRConditioning"
+      },
+      "title": "提示词与参考图",
+      "widgets_values": [
+        "Restore natural detail and clarity. Preserve the original content, style, framing, lighting, colors and motion. Use any reference images only for details that match the scene. Keep textures stable across frames without introducing new elements.",
+        768
+      ],
+      "widgets_values_named": {
+        "prompt": "Restore natural detail and clarity. Preserve the original content, style, framing, lighting, colors and motion. Use any reference images only for details that match the scene. Keep textures stable across frames without introducing new elements.",
+        "short_edge": 768
+      },
+      "color": "#303f58",
+      "bgcolor": "#202f44"
+    },
+    {
+      "id": 11,
+      "type": "TaoMateVSRSampling",
+      "pos": [
+        2486,
+        115
+      ],
+      "size": [
+        366,
+        250
+      ],
+      "order": 15,
+      "mode": 0,
+      "flags": {},
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 29
+        },
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 12
+        },
+        {
+          "name": "steps",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "steps"
+          }
+        },
+        {
+          "name": "sigma",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "sigma"
+          }
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "seed"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "slot_index": 0,
+          "links": [
+            13
+          ]
+        },
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "slot_index": 1,
+          "links": [
+            19
+          ]
+        },
+        {
+          "name": "noise",
+          "type": "NOISE",
+          "slot_index": 2,
+          "links": [
+            15
+          ]
+        },
+        {
+          "name": "sigmas",
+          "type": "SIGMAS",
+          "slot_index": 3,
+          "links": [
+            18
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "TaoMateVSRSampling"
+      },
+      "title": "TaoMate 采样参数",
+      "widgets_values": [
+        2,
+        0.5,
+        42,
+        "fixed"
+      ],
+      "widgets_values_named": {
+        "steps": 2,
+        "sigma": 0.5,
+        "seed": 42,
+        "control_after_generate": "fixed"
+      },
+      "color": "#483858",
+      "bgcolor": "#31273d"
+    },
+    {
+      "id": 12,
+      "type": "BasicGuider",
+      "pos": [
+        2486,
+        488
+      ],
+      "size": [
+        366,
+        105
+      ],
+      "order": 16,
+      "mode": 0,
+      "flags": {},
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 13
+        },
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 14
+        }
+      ],
+      "outputs": [
+        {
+          "name": "GUIDER",
+          "type": "GUIDER",
+          "slot_index": 0,
+          "links": [
+            16
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "BasicGuider",
+        "cnr_id": "comfy-core",
+        "ver": "0.49.0"
+      },
+      "title": "基础引导器",
+      "widgets_values": [],
+      "widgets_values_named": {},
+      "color": "#483858",
+      "bgcolor": "#31273d"
+    },
+    {
+      "id": 13,
+      "type": "KSamplerSelect",
+      "pos": [
+        2486,
+        713
+      ],
+      "size": [
+        366,
+        88
+      ],
+      "order": 17,
+      "mode": 0,
+      "flags": {},
+      "inputs": [
+        {
+          "name": "sampler_name",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "sampler_name"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "SAMPLER",
+          "type": "SAMPLER",
+          "slot_index": 0,
+          "links": [
+            17
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KSamplerSelect",
+        "cnr_id": "comfy-core",
+        "ver": "0.49.0"
+      },
+      "title": "采样器选择",
+      "widgets_values": [
+        "euler"
+      ],
+      "widgets_values_named": {
+        "sampler_name": "euler"
+      },
+      "color": "#483858",
+      "bgcolor": "#31273d"
+    },
+    {
+      "id": 14,
+      "type": "SamplerCustomAdvanced",
+      "pos": [
+        2486,
+        962
+      ],
+      "size": [
+        366,
+        284
+      ],
+      "order": 18,
+      "mode": 0,
+      "flags": {},
+      "inputs": [
+        {
+          "name": "noise",
+          "type": "NOISE",
+          "link": 15
+        },
+        {
+          "name": "guider",
+          "type": "GUIDER",
+          "link": 16
+        },
+        {
+          "name": "sampler",
+          "type": "SAMPLER",
+          "link": 17
+        },
+        {
+          "name": "sigmas",
+          "type": "SIGMAS",
+          "link": 18
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 19
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            20
+          ]
+        },
+        {
+          "name": "denoised_output",
+          "type": "LATENT",
+          "slot_index": 1,
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SamplerCustomAdvanced",
+        "cnr_id": "comfy-core",
+        "ver": "0.49.0"
+      },
+      "title": "自定义采样器",
+      "widgets_values": [],
+      "widgets_values_named": {},
+      "color": "#483858",
+      "bgcolor": "#31273d"
+    },
+    {
+      "id": 15,
+      "type": "VAEDecode",
+      "pos": [
+        2962,
+        115
+      ],
+      "size": [
+        450,
+        100
+      ],
+      "order": 19,
+      "mode": 0,
+      "flags": {},
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 20
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 21
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            22
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEDecode",
+        "cnr_id": "comfy-core",
+        "ver": "0.49.0"
+      },
+      "title": "视频 VAE 解码",
+      "widgets_values": [],
+      "widgets_values_named": {},
+      "color": "#22483b",
+      "bgcolor": "#1c322b"
+    },
+    {
+      "id": 16,
+      "type": "TaoMateVSRFinish",
+      "pos": [
+        2962,
+        315
+      ],
+      "size": [
+        450,
+        105
+      ],
+      "order": 20,
+      "mode": 0,
+      "flags": {},
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 22
+        },
+        {
+          "name": "info",
+          "type": "TAOMATE_VIDEO_INFO",
+          "link": 23
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "slot_index": 0,
+          "links": [
+            24
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "TaoMateVSRFinish"
+      },
+      "title": "还原画幅与原声",
+      "widgets_values": [],
+      "widgets_values_named": {},
+      "color": "#22483b",
+      "bgcolor": "#1c322b"
+    },
+    {
+      "id": 17,
+      "type": "SaveVideo",
+      "pos": [
+        2962,
+        520
+      ],
+      "size": [
+        450,
+        726
+      ],
+      "order": 21,
+      "mode": 0,
+      "flags": {},
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 24
+        },
+        {
+          "name": "filename_prefix",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "filename_prefix"
+          }
+        },
+        {
+          "name": "format",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "link": null,
+          "widget": {
+            "name": "format"
+          }
+        },
+        {
+          "name": "format.codec",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "link": null,
+          "widget": {
+            "name": "format.codec"
+          }
+        },
+        {
+          "name": "format.codec.encoding",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "format.codec.encoding"
+          }
+        },
+        {
+          "name": "format.codec.encoding.crf",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "format.codec.encoding.crf"
+          }
+        },
+        {
+          "name": "codec",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "codec"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "slot_index": 0,
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SaveVideo",
+        "cnr_id": "comfy-core",
+        "ver": "0.49.0"
+      },
+      "title": "保存视频  ·  H.264 / 24 fps",
+      "widgets_values": [
+        "video/TaoMate-RefVSR",
+        "mp4",
+        "h264",
+        "re-encode",
+        12.0,
+        "auto"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "video/TaoMate-RefVSR",
+        "format": "mp4",
+        "format.codec": "h264",
+        "format.codec.encoding": "re-encode",
+        "format.codec.encoding.crf": 12.0,
+        "codec": "auto"
+      },
+      "color": "#22483b",
+      "bgcolor": "#1c322b"
+    },
+    {
+      "id": 18,
+      "type": "Note",
+      "title": "图片可选  ·  Ctrl+B 切换旁路",
+      "pos": [
+        52,
+        1080
+      ],
+      "size": [
+        794,
+        166
+      ],
+      "flags": {},
+      "order": 22,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "选择源视频和参考图 1。参考图 2、高清首帧默认旁路。只用视频时，选中参考图 1 按 Ctrl+B。\n\n要增加图片，选中对应的「加载图像」节点，按 Ctrl+B 取消旁路，再选图片。\n高清首帧应与源视频第 0 帧的内容和构图一致，普通参考图用于补充外观或纹理。"
+      ],
+      "color": "#394451",
+      "bgcolor": "#27323e"
+    },
+    {
+      "id": 19,
+      "type": "Note",
+      "title": "画面与尺寸",
+      "pos": [
+        950,
+        1080
+      ],
+      "size": [
+        870,
+        166
+      ],
+      "flags": {},
+      "order": 23,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "默认按源视频宽高放大 2 倍。保留宽高连线，最终裁切的宽高均填 0。\n\n提示词可直接用。有指定细节时可加 <Picture 1>、<Picture 2>，按已启用的普通参考图顺序编号。高清首帧不编号。\nshort_edge 只影响普通参考图，默认 768，显存紧张时可用 512。"
+      ],
+      "color": "#394451",
+      "bgcolor": "#27323e"
+    },
+    {
+      "id": 20,
+      "type": "Note",
+      "title": "注意力与采样",
+      "pos": [
+        1930,
+        1080
+      ],
+      "size": [
+        445,
+        166
+      ],
+      "flags": {},
+      "order": 24,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "Spark-Attn 保留 20% 的键块。序列短于 12,288 个 token 时使用 Comfy Kitchen。\n\n默认 Euler 两步，起始 σ 为 0.5，种子 42。全片一起处理，建议先试短片。"
+      ],
+      "color": "#394451",
+      "bgcolor": "#27323e"
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      4,
+      0,
+      "VIDEO"
+    ],
+    [
+      2,
+      2,
+      0,
+      4,
+      1,
+      "VAE"
+    ],
+    [
+      3,
+      3,
+      0,
+      4,
+      2,
+      "VAE"
+    ],
+    [
+      4,
+      5,
+      0,
+      6,
+      0,
+      "LATENT_UPSCALE_MODEL"
+    ],
+    [
+      5,
+      4,
+      0,
+      6,
+      1,
+      "LATENT"
+    ],
+    [
+      6,
+      4,
+      1,
+      6,
+      2,
+      "INT"
+    ],
+    [
+      7,
+      4,
+      2,
+      6,
+      3,
+      "INT"
+    ],
+    [
+      8,
+      7,
+      0,
+      8,
+      0,
+      "CLIP"
+    ],
+    [
+      9,
+      2,
+      0,
+      8,
+      1,
+      "VAE"
+    ],
+    [
+      10,
+      9,
+      0,
+      10,
+      0,
+      "MODEL"
+    ],
+    [
+      11,
+      10,
+      0,
+      24,
+      0,
+      "MODEL"
+    ],
+    [
+      12,
+      6,
+      0,
+      11,
+      1,
+      "LATENT"
+    ],
+    [
+      13,
+      11,
+      0,
+      12,
+      0,
+      "MODEL"
+    ],
+    [
+      14,
+      8,
+      0,
+      12,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      15,
+      11,
+      2,
+      14,
+      0,
+      "NOISE"
+    ],
+    [
+      16,
+      12,
+      0,
+      14,
+      1,
+      "GUIDER"
+    ],
+    [
+      17,
+      13,
+      0,
+      14,
+      2,
+      "SAMPLER"
+    ],
+    [
+      18,
+      11,
+      3,
+      14,
+      3,
+      "SIGMAS"
+    ],
+    [
+      19,
+      11,
+      1,
+      14,
+      4,
+      "LATENT"
+    ],
+    [
+      20,
+      14,
+      0,
+      15,
+      0,
+      "LATENT"
+    ],
+    [
+      21,
+      2,
+      0,
+      15,
+      1,
+      "VAE"
+    ],
+    [
+      22,
+      15,
+      0,
+      16,
+      0,
+      "IMAGE"
+    ],
+    [
+      23,
+      4,
+      3,
+      16,
+      1,
+      "TAOMATE_VIDEO_INFO"
+    ],
+    [
+      24,
+      16,
+      0,
+      17,
+      0,
+      "VIDEO"
+    ],
+    [
+      25,
+      21,
+      0,
+      8,
+      3,
+      "IMAGE"
+    ],
+    [
+      26,
+      22,
+      0,
+      8,
+      4,
+      "IMAGE"
+    ],
+    [
+      27,
+      23,
+      0,
+      4,
+      6,
+      "IMAGE"
+    ],
+    [
+      28,
+      24,
+      0,
+      25,
+      0,
+      "MODEL"
+    ],
+    [
+      29,
+      25,
+      0,
+      11,
+      0,
+      "MODEL"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "01   /   视频与可选图片",
+      "bounding": [
+        20,
+        18,
+        858,
+        1260
+      ],
+      "color": "#377c7e",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "02   /   两倍放大与参考条件",
+      "bounding": [
+        918,
+        18,
+        934,
+        1260
+      ],
+      "color": "#557aaa",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "03   /   模型与注意力",
+      "bounding": [
+        1898,
+        18,
+        509,
+        1260
+      ],
+      "color": "#86639a",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 4,
+      "title": "04   /   采样",
+      "bounding": [
+        2454,
+        18,
+        430,
+        1260
+      ],
+      "color": "#826493",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 5,
+      "title": "05   /   解码与保存",
+      "bounding": [
+        2930,
+        18,
+        514,
+        1260
+      ],
+      "color": "#418169",
+      "font_size": 24,
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.4,
+      "offset": [
+        185,
+        188
+      ]
+    },
+    "frontendVersion": "1.61.21"
+  },
+  "version": 0.4
+}

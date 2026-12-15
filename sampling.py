@@ -5,10 +5,14 @@ import comfy.patcher_extension as pe
 from comfy.nested_tensor import NestedTensor
 from comfy.ldm.minimax import model as h3
 
+MAX_STEPS = 4
+
 
 def schedule(steps, sigma):
-    if steps not in (1, 2) or not 0 < sigma <= 1:
-        raise ValueError("TaoMate uses 1 or 2 steps, with 0 < sigma <= 1.")
+    if not isinstance(steps, int) or not 1 <= steps <= MAX_STEPS:
+        raise ValueError(f"Choose an integer from 1 to {MAX_STEPS} for steps.")
+    if not 0 < sigma <= 1:
+        raise ValueError("Choose a starting sigma in (0, 1].")
     clock = torch.linspace(sigma / (12 - 11 * sigma), 0, steps + 1, dtype=torch.float32)
     values = 12 * clock / (1 + 11 * clock)
     values[0], values[-1] = sigma, 0
@@ -140,7 +144,12 @@ class TaoMateVSRSampling:
     def INPUT_TYPES(cls):
         return {"required": {
             "model": ("MODEL",), "samples": ("LATENT",),
-            "steps": ("INT", {"default": 2, "min": 1, "max": 2}),
+            "steps": ("INT", {
+                "default": 2, "min": 1, "max": MAX_STEPS,
+                "display_name": "steps (3–4 experimental)",
+                "tooltip": "The official schedule supports 1 or 2 steps. Steps 3 and 4 are experimental.\n"
+                           "官方支持 1、2 步，默认 2 步。3、4 步为实验性选项。",
+            }),
             "sigma": ("FLOAT", {"default": 0.5, "min": 0.001, "max": 1.0, "step": 0.001}),
             "seed": ("INT", {"default": 42, "min": 0, "max": 0xffffffffffffffff,
                               "control_after_generate": True}),

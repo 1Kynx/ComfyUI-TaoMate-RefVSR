@@ -55,9 +55,26 @@ class SamplingTests(unittest.TestCase):
                 with self.subTest(steps=steps, sigma=sigma):
                     self.assertEqual(self.impl.schedule(steps, sigma).tolist(),
                                      self.engine.sigma_schedule(sigma, steps))
-        for steps, sigma in ((0, 0.5), (3, 0.5), (1, 0), (2, 1.01)):
+        for steps, sigma in ((0, 0.5), (5, 0.5), (2.5, 0.5), (1, 0), (2, 1.01)):
             with self.assertRaises(ValueError):
                 self.impl.schedule(steps, sigma)
+
+    def test_steps_input(self):
+        kind, options = self.impl.TaoMateVSRSampling.INPUT_TYPES()["required"]["steps"]
+        self.assertEqual(kind, "INT")
+        self.assertEqual((options["min"], options["default"], options["max"]), (1, 2, 4))
+        self.assertIn("experimental", options["display_name"].lower())
+
+    def test_experimental_schedules(self):
+        import torch
+
+        # At sigma 0.5 the unshifted clock starts at 1/13.
+        for steps, expected in (
+            (3, [0.5, 24 / 61, 6 / 25, 0.0]),
+            (4, [0.5, 36 / 85, 12 / 37, 4 / 21, 0.0]),
+        ):
+            with self.subTest(steps=steps):
+                torch.testing.assert_close(self.impl.schedule(steps, 0.5), torch.tensor(expected))
 
     def test_packed_noise(self):
         import torch

@@ -44,6 +44,8 @@ The HD first frame guides the opening without replacing it or adding frames. It 
 
 ## Inference notes
 
-The example uses two Euler steps, an initial sigma of 0.5, and a fixed seed of 42. The plugin processes the full clip at once, so longer clips require more memory. If VRAM is limited, try a short clip first and reduce `short_edge` to 512 when using reference images.
+The example uses the default 2 Euler steps, an initial sigma of 0.5, and a fixed seed of 42. In **TaoMate · H3 Sampling Inputs**, set `steps` to 1 or 2 for the official settings. **3 and 4 steps are experimental** and use the same noise schedule with more Euler updates.
+
+The plugin processes the full clip at once, so longer clips require more memory. If VRAM is limited, try a short clip first and reduce `short_edge` to 512 when using reference images.
 
 See [NOTICE](NOTICE) for credits and third-party licenses.

@@ -4,7 +4,7 @@ Upscale video in ComfyUI with [TaoMate-RefVSR](https://github.com/TaoLiveAIGC/Ta
 
 Powered by MiniMax H3. The plugin runs in your existing ComfyUI environment without Diffusers or changes to ComfyUI's source code.
 
-**[Download the 2× example workflow](https://raw.githubusercontent.com/1Kynx/ComfyUI-TaoMate-RefVSR/main/example_workflows/TaoMate-H3-2x-Auto.json)**
+**[Download the LoRA and latent upsampler on Hugging Face](https://huggingface.co/Denoche/ComfyUI-TaoMate-RefVSR)** · **[Download the 2× example workflow](https://raw.githubusercontent.com/1Kynx/ComfyUI-TaoMate-RefVSR/main/example_workflows/TaoMate-H3-2x-Auto.json)**
 
 ## Installation
 
@@ -14,7 +14,7 @@ The example uses ComfyUI 0.49.0 and comfy-kitchen 0.2.44. Run this command from 
 git clone https://github.com/1Kynx/ComfyUI-TaoMate-RefVSR.git custom_nodes/ComfyUI-TaoMate-RefVSR
 ```
 
-Restart ComfyUI and refresh your browser. The repository does not include model weights.
+Follow the [file placement guide](https://huggingface.co/Denoche/ComfyUI-TaoMate-RefVSR#download-both-files), then restart ComfyUI and refresh your browser.
 
 ## Run the 2× workflow
 

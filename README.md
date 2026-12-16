@@ -23,9 +23,9 @@ The 2× example pairs [`TaoMate-RefVSR-1550-raw-PCA-r16.safetensors`](https://hu
 | LoRA | When to use it | ComfyUI loader |
 | --- | --- | --- |
 | **PCA r16** · 155 MB · BF16 | The example's INT8 ConvRot checkpoint. This experimental rank-16 LoRA includes a correction for the BF16 merge and INT8 requantization used by that checkpoint. | **Load LoRA** (model only, `LoraLoaderModelOnly`) |
-| **Original 1550-raw** · 2.48 GB · FP32 | The full rank-128 adapter, with the original learned matrices intact. Choose it for Bypass or as the starting point for other compatible H3 Ref2VA weights. | **Load LoRA** (model only) or **Load LoRA (Bypass, Model Only)** (`LoraLoaderBypassModelOnly`) |
+| **Original 1550-raw** · 2.48 GB · FP32 | Use the full rank-128 adapter to apply the original LoRA update separately from the base weights. | **Load LoRA (Bypass, Model Only)** (`LoraLoaderBypassModelOnly`) |
 
-Use only one version at a time. For Bypass, replace the example's LoRA node with the model-only Bypass node, select the original `TaoMate-RefVSR-1550-raw-ComfyUI.safetensors`, and reconnect it between **Load Diffusion Model** and **Model Attention Backend**. Bypass applies the update separately and can be slower.
+Use only one version at a time. For the original LoRA, replace the example's LoRA node with **Load LoRA (Bypass, Model Only)**, select `TaoMate-RefVSR-1550-raw-ComfyUI.safetensors`, and connect it between **Load Diffusion Model** and **Model Attention Backend**. Bypass avoids requantizing the LoRA update on INT8 checkpoints, but can be slower.
 
 ## Run the 2× workflow
 

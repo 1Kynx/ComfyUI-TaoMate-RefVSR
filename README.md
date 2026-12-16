@@ -18,7 +18,7 @@ Follow the [file placement guide](https://huggingface.co/Denoche/ComfyUI-TaoMate
 
 ## Choose a LoRA
 
-The 2× example pairs **PCA r16** with [MiniMax H3 Ref2VA Pruned INT8 ConvRot](https://huggingface.co/Comfy-Org/MiniMax-H3/blob/main/diffusion_models/minimax_h3_ref2va_pruned_int8_convrot.safetensors). Keep the diffusion model's `weight_dtype` at `default` and the LoRA strength at `1.0`.
+The 2× example pairs [`TaoMate-RefVSR-1550-raw-PCA-r16.safetensors`](https://huggingface.co/Denoche/ComfyUI-TaoMate-RefVSR/resolve/main/TaoMate-RefVSR-1550-raw-PCA-r16.safetensors) with [MiniMax H3 Ref2VA Pruned INT8 ConvRot](https://huggingface.co/Comfy-Org/MiniMax-H3/blob/main/diffusion_models/minimax_h3_ref2va_pruned_int8_convrot.safetensors). Keep the diffusion model's `weight_dtype` at `default` and the LoRA strength at `1.0`.
 
 | LoRA | When to use it | ComfyUI loader |
 | --- | --- | --- |

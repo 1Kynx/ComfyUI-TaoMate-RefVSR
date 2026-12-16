@@ -1,6 +1,6 @@
 {
   "id": "49c8307b-2c52-59cb-a5b5-bd7900729f6b",
-  "revision": 2,
+  "revision": 3,
   "last_node_id": 25,
   "last_link_id": 29,
   "nodes": [
@@ -588,11 +588,11 @@
       },
       "title": "LoRA 加载器（仅模型）",
       "widgets_values": [
-        "minimax h3\\TaoMate-1550-INT8-ConvRot-PCA-r16-bf16.safetensors",
+        "minimax h3\\TaoMate-RefVSR-1550-raw-PCA-r16.safetensors",
         1.0
       ],
       "widgets_values_named": {
-        "lora_name": "minimax h3\\TaoMate-1550-INT8-ConvRot-PCA-r16-bf16.safetensors",
+        "lora_name": "minimax h3\\TaoMate-RefVSR-1550-raw-PCA-r16.safetensors",
         "strength_model": 1.0
       },
       "color": "#483858",

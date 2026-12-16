@@ -4,7 +4,7 @@ Upscale video in ComfyUI with [TaoMate-RefVSR](https://github.com/TaoLiveAIGC/Ta
 
 Powered by MiniMax H3. The plugin runs in your existing ComfyUI environment without Diffusers or changes to ComfyUI's source code.
 
-**[Download the LoRA and latent upsampler on Hugging Face](https://huggingface.co/Denoche/ComfyUI-TaoMate-RefVSR)** · **[Download the 2× example workflow](https://raw.githubusercontent.com/1Kynx/ComfyUI-TaoMate-RefVSR/main/example_workflows/TaoMate-H3-2x-Auto.json)**
+**[Download the LoRAs and latent upsampler on Hugging Face](https://huggingface.co/Denoche/ComfyUI-TaoMate-RefVSR)** · **[Download the 2× example workflow](https://raw.githubusercontent.com/1Kynx/ComfyUI-TaoMate-RefVSR/main/example_workflows/TaoMate-H3-2x-Auto.json)**
 
 ## Installation
 
@@ -14,7 +14,18 @@ The example uses ComfyUI 0.49.0 and comfy-kitchen 0.2.44. Run this command from 
 git clone https://github.com/1Kynx/ComfyUI-TaoMate-RefVSR.git custom_nodes/ComfyUI-TaoMate-RefVSR
 ```
 
-Follow the [file placement guide](https://huggingface.co/Denoche/ComfyUI-TaoMate-RefVSR#download-both-files), then restart ComfyUI and refresh your browser.
+Follow the [file placement guide](https://huggingface.co/Denoche/ComfyUI-TaoMate-RefVSR#download-both-files) to install **one LoRA** and the shared `TaoMate-RefVSR-upsampler.safetensors`. Restart ComfyUI and refresh your browser.
+
+## Choose a LoRA
+
+The 2× example pairs **PCA r16** with [MiniMax H3 Ref2VA Pruned INT8 ConvRot](https://huggingface.co/Comfy-Org/MiniMax-H3/blob/main/diffusion_models/minimax_h3_ref2va_pruned_int8_convrot.safetensors). Keep the diffusion model's `weight_dtype` at `default` and the LoRA strength at `1.0`.
+
+| LoRA | When to use it | ComfyUI loader |
+| --- | --- | --- |
+| **PCA r16** · 155 MB · BF16 | The example's INT8 ConvRot checkpoint. This experimental rank-16 LoRA includes a correction for the BF16 merge and INT8 requantization used by that checkpoint. | **Load LoRA** (model only, `LoraLoaderModelOnly`) |
+| **Original 1550-raw** · 2.48 GB · FP32 | The full rank-128 adapter, with the original learned matrices intact. Choose it for Bypass or as the starting point for other compatible H3 Ref2VA weights. | **Load LoRA** (model only) or **Load LoRA (Bypass, Model Only)** (`LoraLoaderBypassModelOnly`) |
+
+Use only one version at a time. For Bypass, replace the example's LoRA node with the model-only Bypass node, select the original `TaoMate-RefVSR-1550-raw-ComfyUI.safetensors`, and reconnect it between **Load Diffusion Model** and **Model Attention Backend**. Bypass applies the update separately and can be slower.
 
 ## Run the 2× workflow
 

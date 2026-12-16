@@ -1,6 +1,6 @@
 {
   "id": "49c8307b-2c52-59cb-a5b5-bd7900729f6b",
-  "revision": 1,
+  "revision": 2,
   "last_node_id": 25,
   "last_link_id": 29,
   "nodes": [
@@ -588,11 +588,11 @@
       },
       "title": "LoRA 加载器（仅模型）",
       "widgets_values": [
-        "minimax h3\\TaoMate-RefVSR-1550-raw-ComfyUI.safetensors",
+        "minimax h3\\TaoMate-1550-INT8-ConvRot-PCA-r16-bf16.safetensors",
         1.0
       ],
       "widgets_values_named": {
-        "lora_name": "minimax h3\\TaoMate-RefVSR-1550-raw-ComfyUI.safetensors",
+        "lora_name": "minimax h3\\TaoMate-1550-INT8-ConvRot-PCA-r16-bf16.safetensors",
         "strength_model": 1.0
       },
       "color": "#483858",
@@ -1561,7 +1561,7 @@
     {
       "id": 20,
       "type": "Note",
-      "title": "注意力与采样",
+      "title": "LoRA、注意力与采样",
       "pos": [
         1930,
         1080
@@ -1577,7 +1577,7 @@
       "outputs": [],
       "properties": {},
       "widgets_values": [
-        "Spark-Attn 保留 20% 的键块。序列短于 12,288 个 token 时使用 Comfy Kitchen。\n\n默认 Euler 两步，起始 σ 为 0.5，种子 42。全片一起处理，建议先试短片。"
+        "PCA r16 配合 Ref2VA Pruned INT8 ConvRot 使用。\n普通 LoRA 加载器（仅模型），强度 1.0。\n使用 Bypass 时换成完整 1550-raw，两版只选一个。\n\nSpark-Attn 保留 20% 的键块，短于 12,288 个 token 时使用 Comfy Kitchen。\nEuler 两步，起始 σ 为 0.5，种子 42。"
       ],
       "color": "#394451",
       "bgcolor": "#27323e"

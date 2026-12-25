@@ -53,9 +53,19 @@ The HD first frame guides the opening without replacing it or adding frames. It 
 
 `short_edge` sets the shorter side of each numbered reference image. It defaults to 768 pixels and accepts 512–2048 in steps of 32. The HD first frame and output resolution are unaffected.
 
+## Second pass from an H3 latent
+
+Place **TaoMate · H3 Latent Prepare (2nd Pass)** before or after **MiniMax H3 Latent Upscale With Model**. Skip the upscaler for same-size refinement. Always connect **TaoMate · H3 Sampling Inputs** after both nodes. It encodes the optional HD frame once at the final canvas size and sets the audio mask before sampling. The video stays in latent space until final decode. Use the native H3 upscaler or another node that preserves latent metadata.
+
+Use a single H3 clip at 24 fps with 5, 22, 39, … frames and final sampling dimensions divisible by 32. AV inputs retain their audio. Video-only inputs get zero audio latents for sampling. Keep any external soundtrack separately. The node uses the whole canvas and clears previous masks and HD prefixes.
+
+To guide the opening, connect a matching image to `hd_first_frame` and the H3 **video** VAE to `vae`. Leave both disconnected otherwise. Numbered references still go to **H3 Reference Conditioning**.
+
 ## Inference notes
 
 The example uses the default 2 Euler steps, an initial sigma of 0.5, and a fixed seed of 42. In **TaoMate · H3 Sampling Inputs**, set `steps` to 1 or 2 for the official settings. **3 and 4 steps are experimental** and use the same noise schedule with more Euler updates.
+
+Use **TaoMate · Sigma Scheduler** to generate just the `SIGMAS` sequence from `steps` and `sigma`. Connect it directly to the `sigmas` input of **SamplerCustomAdvanced**. For RefVSR, keep the model, samples, and noise connections from **H3 Sampling Inputs** to preserve reference conditioning, audio masking, and noise layout.
 
 The plugin processes the full clip at once, so longer clips require more memory. If VRAM is limited, try a short clip first and reduce `short_edge` to 512 when using reference images.
 

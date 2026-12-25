@@ -61,6 +61,51 @@ class TaoMateVSRPrepare:
         return data, width, height, info
 
 
+class TaoMateVSRLatentPrepare:
+    CATEGORY = "TaoMate-RefVSR"
+    RETURN_TYPES = ("LATENT",)
+    RETURN_NAMES = ("samples",)
+    FUNCTION = "prepare"
+    DESCRIPTION = "Use before or after native H3 latent upscale. H3 Sampling Inputs encodes the optional HD frame at the final size."
+
+    @classmethod
+    def INPUT_TYPES(cls):
+        return {"required": {"samples": ("LATENT",)}, "optional": {
+            "hd_first_frame": ("IMAGE", {"tooltip": "Matching opening image. Only the first image is used."}),
+            "vae": ("VAE", {"tooltip": "MiniMax H3 video VAE. Required only with hd_first_frame."}),
+        }}
+
+    def prepare(self, samples, hd_first_frame=None, vae=None):
+        latent = samples["samples"]
+        if latent.is_nested:
+            video, audio = latent.unbind()
+            if audio.ndim != 4 or audio.shape[:3] != (1, 32, 2):
+                raise ValueError("Expected a single MiniMax H3 stereo audio latent.")
+        else:
+            video = latent
+        if video.ndim != 5 or video.shape[:2] != (1, 24):
+            raise ValueError("Expected a single MiniMax H3 video latent [1, 24, T, H, W].")
+        t, h, w = video.shape[2:]
+        if t < 2 or (t - 2) % 5 or min(h, w) < 1:
+            raise ValueError("Use H3 video on the 17k+5 frame grid.")
+        data = samples.copy()
+        # A previous pass may have left a mask or a prefix at a different resolution.
+        data.pop("noise_mask", None)
+        data.pop("taomate_prefix", None)
+        data.pop("taomate_size", None)
+        data.pop("taomate_pending_hd", None)
+        if not latent.is_nested:
+            frames = 5 + 17 * ((t - 2) // 5)
+            audio = video.new_zeros((1, 32, 2, round(frames * 40 / media.FPS)))
+            data["samples"] = NestedTensor((video, audio))
+        if hd_first_frame is not None:
+            if vae is None:
+                raise ValueError("Connect the H3 video VAE to encode hd_first_frame.")
+            # Native H3 upscale copies metadata but resizes only the video tensor.
+            data["taomate_pending_hd"] = (hd_first_frame[:1].clone(), vae)
+        return (data,)
+
+
 class TaoMateVSRConditioning:
     CATEGORY = "TaoMate-RefVSR"
     RETURN_TYPES = ("CONDITIONING",)

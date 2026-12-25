@@ -59,6 +59,15 @@ class SamplingTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 self.impl.schedule(steps, sigma)
 
+    def test_standalone_scheduler(self):
+        node = self.impl.TaoMateVSRScheduler()
+        self.assertEqual(list(node.INPUT_TYPES()["required"]), ["steps", "sigma"])
+        self.assertEqual(node.RETURN_TYPES, ("SIGMAS",))
+        for steps in range(1, 5):
+            for sigma in (0.001, 0.5, 0.8, 1.0):
+                values, = getattr(node, node.FUNCTION)(steps, sigma)
+                self.assertEqual(values.tolist(), self.impl.schedule(steps, sigma).tolist())
+
     def test_steps_input(self):
         kind, options = self.impl.TaoMateVSRSampling.INPUT_TYPES()["required"]["steps"]
         self.assertEqual(kind, "INT")

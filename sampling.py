@@ -134,6 +134,28 @@ class _References:
         return [-velocity.to(video.dtype), torch.zeros_like(audio)]
 
 
+class TaoMateVSRScheduler:
+    CATEGORY = "TaoMate-RefVSR"
+    RETURN_TYPES = ("SIGMAS",)
+    RETURN_NAMES = ("sigmas",)
+    FUNCTION = "get_sigmas"
+
+    @classmethod
+    def INPUT_TYPES(cls):
+        return {"required": {
+            "steps": ("INT", {
+                "default": 2, "min": 1, "max": MAX_STEPS,
+                "display_name": "steps (3–4 experimental)",
+                "tooltip": "The official schedule supports 1 or 2 steps. Steps 3 and 4 are experimental.\n"
+                           "官方支持 1、2 步，默认 2 步。3、4 步为实验性选项。",
+            }),
+            "sigma": ("FLOAT", {"default": 0.5, "min": 0.001, "max": 1.0, "step": 0.001}),
+        }}
+
+    def get_sigmas(self, steps, sigma):
+        return (schedule(steps, sigma),)
+
+
 class TaoMateVSRSampling:
     CATEGORY = "TaoMate-RefVSR"
     RETURN_TYPES = ("MODEL", "LATENT", "NOISE", "SIGMAS")
@@ -144,13 +166,7 @@ class TaoMateVSRSampling:
     def INPUT_TYPES(cls):
         return {"required": {
             "model": ("MODEL",), "samples": ("LATENT",),
-            "steps": ("INT", {
-                "default": 2, "min": 1, "max": MAX_STEPS,
-                "display_name": "steps (3–4 experimental)",
-                "tooltip": "The official schedule supports 1 or 2 steps. Steps 3 and 4 are experimental.\n"
-                           "官方支持 1、2 步，默认 2 步。3、4 步为实验性选项。",
-            }),
-            "sigma": ("FLOAT", {"default": 0.5, "min": 0.001, "max": 1.0, "step": 0.001}),
+            **TaoMateVSRScheduler.INPUT_TYPES()["required"],
             "seed": ("INT", {"default": 42, "min": 0, "max": 0xffffffffffffffff,
                               "control_after_generate": True}),
         }}
@@ -165,9 +181,22 @@ class TaoMateVSRSampling:
         w, h = video.shape[-1] * 16, video.shape[-2] * 16
         if (w, h) != samples.get("taomate_size", (w, h)):
             raise ValueError("Use both padded width and height outputs from TaoMate Video Encode.")
+        if min(w, h) < 32 or w % 32 or h % 32:
+            raise ValueError("Final H3 sampling width and height must be multiples of 32.")
+        samples = samples.copy()
+        pending = samples.pop("taomate_pending_hd", None)
+        if pending is not None:
+            from .video import _prefix
+
+            image, vae = pending
+            prefix = _prefix(image, vae, {"crop_xywh": (0, 0, w, h)}, w, h)
+            if tuple(prefix.shape) != (1, 24, 2, h // 16, w // 16):
+                raise ValueError("Select the MiniMax H3 video VAE for hd_first_frame.")
+            samples.update(taomate_prefix=prefix, taomate_size=(w, h))
         # The built-in H3 inpainting path pins unmasked audio to t=1 at every step.
         masks = NestedTensor((torch.ones_like(video[:, :1]), torch.zeros_like(audio[:, :1])))
         patcher = model.clone()
         patcher.add_wrapper_with_key(pe.WrappersMP.DIFFUSION_MODEL, "taomate_refvsr",
                                      _References(samples.get("taomate_prefix"), seed))
-        return patcher, {**samples, "noise_mask": masks}, PackedNoise(seed), schedule(steps, sigma)
+        samples["noise_mask"] = masks
+        return patcher, samples, PackedNoise(seed), schedule(steps, sigma)

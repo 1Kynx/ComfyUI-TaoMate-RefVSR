@@ -19,10 +19,85 @@ class ConditioningTests(unittest.TestCase):
         package = ModuleType("taomate_conditioning_tests")
         package.__path__ = [str(Path(__file__).resolve().parents[1])]
         sys.modules[package.__name__] = package
-        for suffix in ("", ".media", ".video"):
+        for suffix in ("", ".media", ".video", ".sampling"):
             cls.addClassCleanup(sys.modules.pop, package.__name__ + suffix, None)
         cls.video = importlib.import_module(package.__name__ + ".video")
+        cls.sampling = importlib.import_module(package.__name__ + ".sampling")
         cls.node = cls.video.TaoMateVSRConditioning()
+
+    def test_second_pass_reuses_av(self):
+        import torch
+        node = self.video.TaoMateVSRLatentPrepare()
+        video = torch.randn(1, 24, 7, 4, 6)
+        audio = torch.randn(1, 32, 2, 37)
+        latent = self.video.NestedTensor((video, audio))
+        source = dict(samples=latent, noise_mask=True, taomate_prefix=True, taomate_size=(48, 32))
+        vae = Mock()
+        result, = node.prepare(source, vae=vae)
+        vae.encode.assert_not_called()
+        self.assertIs(result["samples"], latent)
+        self.assertNotIn("taomate_size", result)
+        self.assertNotIn("taomate_prefix", result)
+        self.assertNotIn("noise_mask", result)
+        self.assertTrue(source["taomate_prefix"])
+
+    def test_second_pass_video_only_and_prefix(self):
+        import torch
+        node = self.video.TaoMateVSRLatentPrepare()
+        video = torch.randn(1, 24, 12, 4, 6)
+        source = dict(samples=video)
+        image = torch.ones(1, 32, 32, 3)
+        with self.assertRaisesRegex(ValueError, "VAE"):
+            node.prepare(source, image)
+        vae = Mock()
+        vae.encode.return_value = torch.ones(1, 24, 2, 4, 6)
+        result, = node.prepare(source, image, vae)
+        frames, audio = result["samples"].unbind()
+        self.assertIs(frames, video)
+        self.assertEqual(tuple(audio.shape), (1, 32, 2, 65))
+        self.assertEqual(audio.count_nonzero().item(), 0)
+        vae.encode.assert_not_called()
+        self.assertNotIn("taomate_prefix", result)
+        for invalid in (video[:, :, :1], video[..., :0], video[:, :16]):
+            with self.assertRaises(ValueError):
+                node.prepare(dict(samples=invalid))
+
+    def test_second_pass_order(self):
+        import torch
+        prepare = self.video.TaoMateVSRLatentPrepare().prepare
+        sampling = self.sampling.TaoMateVSRSampling().prepare
+        model = Mock()
+        net = Mock(spec=self.sampling.h3.MiniMaxH3Model)
+        net.audio_latents_dim = 32
+        net.final_layer = Mock(pdd_steps=1)
+        model.get_model_object.return_value = net
+        source = dict(samples=torch.randn(1, 24, 7, 3, 4))
+        large = torch.randn(1, 24, 7, 6, 8)
+        image = torch.rand(1, 96, 128, 3)
+        vae = Mock()
+        vae.encode.return_value = torch.ones(1, 24, 2, 6, 8)
+        for hd in (image, None):
+            before, = prepare(source, hd, vae)
+            with self.assertRaisesRegex(ValueError, "multiples of 32"):
+                sampling(model, before, 2, 0.5, 42)
+            audio = before["samples"].unbind()[1]
+            upscaled = self.video.NestedTensor((large, audio))
+            after, = prepare(dict(samples=upscaled), hd, vae)
+            for data in (dict(before, samples=upscaled), after):
+                vae.reset_mock()
+                _, result, _, _ = sampling(model, data, 2, 0.5, 42)
+                self.assertNotIn("taomate_pending_hd", result)
+                mask, sound = result["noise_mask"].unbind()
+                self.assertTrue(mask.all())
+                self.assertFalse(sound.any())
+                self.assertIs(result["samples"], upscaled)
+                if hd is None:
+                    vae.encode.assert_not_called()
+                else:
+                    vae.encode.assert_called_once()
+                    self.assertEqual(tuple(vae.encode.call_args.args[0].shape), (5, 96, 128, 3))
+                    self.assertIs(result["taomate_prefix"], vae.encode.return_value)
+                    self.assertEqual(result["taomate_size"], (128, 96))
 
     def test_v1_ports(self):
         schema = self.node.INPUT_TYPES()
